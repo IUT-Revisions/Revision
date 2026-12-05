@@ -87,7 +87,7 @@ window.COURS = [
     titre: 'Anglais : parler, écrire, viser 850',
     semestre: S3,
     url: 'cours/toeic-anglais/',
-    description: 'Défi oral chronométré, collocations, phrasal verbs, faux amis, Parts 2, 5, 6 et 7, e-mails professionnels. Sur téléphone, sans feuille.',
-    outils: ['Défi oral', 'Parcours guidé', '88 QCM corrigés', 'Examen blanc'],
+    description: 'Routine quotidienne de 15 min : parler, mot juste, vocabulaire, écrire, Parts 2, 5, 6 et 7. Série de jours et score estimé. Sur téléphone, sans feuille.',
+    outils: ['Routine du jour', 'Score estimé', 'Parcours guidé', '88 QCM corrigés'],
   },
 ];

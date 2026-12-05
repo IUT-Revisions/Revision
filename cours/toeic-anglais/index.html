@@ -38,6 +38,36 @@
   #oral-defi .timer { display: block; margin: .4em 0 .8em; font-family: var(--mono); }
   #oral-defi .row { gap: 8px; flex-wrap: wrap; }
   #oral-defi .od-check { color: var(--muted); }
+  #routine .rt-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  #routine .rt-kpi { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; }
+  #routine .rt-kpi b { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+  #routine .rt-kpi span, #routine .rt-small { font-size: .85rem; }
+  #routine .rt-gauge { position: relative; height: 10px; background: var(--soft); border-radius: 4px; margin: 28px 0 6px; }
+  #routine .rt-fill { height: 100%; background: var(--accent); border-radius: 4px; }
+  #routine .rt-mark { position: absolute; top: -22px; transform: translateX(-50%); font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+  #routine .rt-mark::after { content: ''; position: absolute; left: 50%; top: 18px; width: 2px; height: 14px; background: var(--muted); }
+  #routine .rt-target { color: var(--good); } #routine .rt-target::after { background: var(--good); }
+  #routine .rt-steps { padding: 0; list-style: none; display: grid; gap: 8px; }
+  #routine .rt-desc { display: block; width: 100%; font-weight: 400; font-size: .85rem; }
+  #routine .rt-days { display: grid; grid-template-columns: repeat(14, 1fr); gap: 3px; }
+  #routine .rt-day { aspect-ratio: 1; display: grid; place-items: center; font-size: .7rem; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+  #routine .rt-day.lv1, #routine .rt-day.lv2 { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  #routine .rt-day.lv3, #routine .rt-day.lv4 { background: color-mix(in srgb, var(--good) 35%, transparent); color: var(--ink); }
+  #routine .rt-day.lv5 { background: var(--good); color: #fff; }
+  #routine .rt-day.today { outline: 2px solid var(--accent); }
+  #routine .rt-target-row, #routine .rt-rate { gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  #routine .rt-sm { padding: 4px 12px; }
+  #routine .rt-q { font-weight: 600; line-height: 1.5; }
+  #routine .rt-opts { display: grid; gap: 8px; margin: 12px 0; }
+  #routine .rt-opt { text-align: left; font: inherit; color: var(--ink); background: var(--soft); border: 2px solid transparent; border-radius: 8px; padding: 12px; cursor: pointer; }
+  #routine .rt-opt[aria-pressed="true"] { border-color: var(--accent); }
+  #routine .rt-opt.right { border-color: var(--good); }
+  #routine .rt-opt.wrong { border-color: var(--bad); }
+  #routine .rt-card { width: 100%; min-height: 140px; margin: 10px 0; font-size: 1.05rem; }
+  #routine .rt-ta { width: 100%; box-sizing: border-box; font: inherit; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  #routine .rt-model { white-space: pre-wrap; background: var(--soft); border-radius: 8px; padding: 10px 12px; line-height: 1.55; }
+  #routine .btn.block { margin-top: 10px; }
+  @media (max-width: 520px) { #routine .rt-kpis { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -46,15 +76,20 @@
 <h1>TOEIC · anglais</h1>
 <p class="sub">Pour l'école d'ingénieur (785 souvent exigé, viser 850) · tu comprends déjà bien, l'entraînement porte surtout sur parler et écrire · tout se fait au doigt, sans feuille</p>
 
-<div class="hero-cta no-print">
-  <button class="btn" type="button" data-parcours="">Lancer le parcours guidé · ≈ <span data-total-time>61 min</span></button>
-  <p class="muted">Cartes « dis-le en anglais », QCM corrigés, examen blanc et carnet d'erreurs. Pour 10 minutes par jour : un défi oral puis une étape du parcours.</p>
-</div>
+<section class="box no-print" aria-labelledby="routine-titre">
+  <h2 id="routine-titre" style="border:0;margin-top:0">Ta routine du jour · 15 min</h2>
+  <div id="routine"><p class="muted">Chargement…</p></div>
+</section>
 
-<section class="box no-print" aria-labelledby="oral-titre">
+<section id="oral-box" class="box no-print" aria-labelledby="oral-titre">
   <h2 id="oral-titre" style="border:0;margin-top:0">Défi oral du jour · 2 min</h2>
   <div id="oral-defi"><p class="muted">Chargement…</p></div>
 </section>
+
+<div class="hero-cta no-print">
+  <button class="btn alt" type="button" data-parcours="">Approfondir : parcours guidé · ≈ <span data-total-time>61 min</span></button>
+  <p class="muted">7 étapes avec cartes « dis-le en anglais », 88 QCM corrigés, examen blanc et carnet d'erreurs.</p>
+</div>
 
 <nav class="box" aria-label="Sommaire">
 <b>Sommaire</b>
@@ -120,7 +155,8 @@
 </main>
 <a class="btn fab no-print" href="#parcours-section" data-parcours="">Parcours</a>
 <script src="data.js?v=20261205a"></script>
-<script src="oral.js?v=20261205a"></script>
+<script src="oral.js?v=20261205b"></script>
+<script src="routine.js?v=20261205b"></script>
 <script src="../../assets/js/parcours.js?v=20261123e"></script>
 <script src="../../assets/js/config.js?v=20261123e"></script>
 <script src="../../assets/js/auth.js?v=20261123e"></script>

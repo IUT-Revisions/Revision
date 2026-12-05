@@ -104,6 +104,7 @@
       put(kids); if (withRec) startRec(); run(60, 'Parole', () => draw('fin')); return;
     } else if (phase === 'fin') {
       st.days[today()] = (st.days[today()] || 0) + 1; save();
+      document.dispatchEvent(new CustomEvent('toeic:oral-done'));
       head.firstChild.textContent = `Série : ${serie()} jour${serie() > 1 ? 's' : ''}`;
       kids.push(h('div', { class: 'od-audio' }),
         h('h4', {}, 'Réponse modèle'),
