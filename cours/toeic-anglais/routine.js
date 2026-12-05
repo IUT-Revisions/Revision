@@ -9,7 +9,7 @@
   const KEY = 'gaboulearn-toeic-routine-v1';
   const ORAL_KEY = 'gaboulearn-toeic-oral-v1';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-  const S = Object.assign({ days: {}, cards: {}, res: [], target: 850, drafts: {} }, load());
+  const S = Object.assign({ days: {}, cards: {}, res: [], target: 785, drafts: {} }, load());
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* navigation privée */ } };
 
   // ------------------------------------------------------------ dates
@@ -86,7 +86,7 @@
   function estimate() {
     const L = S.res.filter((r) => r.ch === 'part2').slice(-40), R = S.res.filter((r) => r.ch !== 'part2').slice(-80);
     const sec = (arr, prior, k) => { if (!arr.length) return prior; const p = arr.filter((r) => r.ok).length / arr.length, w = arr.length / (arr.length + k); return w * scale(p) + (1 - w) * prior; };
-    const l = Math.round(sec(L, 400, 15) / 5) * 5, r = Math.round(sec(R, 345, 25) / 5) * 5;
+    const l = Math.round(sec(L, 350, 15) / 5) * 5, r = Math.round(sec(R, 300, 25) / 5) * 5;
     return { l, r, total: l + r, n: L.length + R.length };
   }
 
@@ -119,7 +119,7 @@
         h('div', { class: 'rt-fill', style: `width:${pct(e.total)}%` }),
         h('span', { class: 'rt-mark', style: `left:${pct(785)}%` }, '785'),
         h('span', { class: 'rt-mark rt-target', style: `left:${pct(S.target)}%` }, String(S.target))),
-      h('p', { class: 'muted rt-small' }, `Écoute ≈ ${e.l} · lecture ≈ ${e.r} · estimation indicative sur ${e.n} réponse${e.n > 1 ? 's' : ''} (a priori B1+)`),
+      h('p', { class: 'muted rt-small' }, `Écoute ≈ ${e.l} · lecture ≈ ${e.r} · estimation indicative sur ${e.n} réponse${e.n > 1 ? 's' : ''} (a priori niveau B1)`),
       h('ol', { class: 'pc-steps rt-steps' }, STEPS.map((s, i) => {
         const ok = !!doneOn(TODAY)[s.k];
         return h('li', { class: ok ? 'done' : '' }, h('button', { class: 'pc-step', type: 'button', onclick: () => open(s.k) },
@@ -130,7 +130,7 @@
       h('p', { class: 'muted rt-small' }, `${DAY_OK} étapes sur 5 valident la journée. 14 derniers jours :`),
       h('div', { class: 'rt-days' }, days.map((d) => h('span', { class: `rt-day lv${Math.min(nDone(d), 5)}${d === TODAY ? ' today' : ''}`, title: `${fmtDay(d)} : ${nDone(d)} étape(s)` }, String(+d.slice(8))))),
       h('div', { class: 'row rt-target-row' }, h('span', { class: 'muted' }, 'Objectif :'),
-        [785, 850, 900].map((v) => h('button', { class: `btn ${S.target === v ? '' : 'alt'} rt-sm`, type: 'button', onclick: () => { S.target = v; save(); home(); } }, String(v)))));
+        [650, 785, 850, 900].map((v) => h('button', { class: `btn ${S.target === v ? '' : 'alt'} rt-sm`, type: 'button', onclick: () => { S.target = v; save(); home(); } }, String(v)))));
   }
 
   function open(k) {

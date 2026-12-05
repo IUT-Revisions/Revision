@@ -84,7 +84,7 @@ window.COURS = [
   },
   {
     code: 'TOEIC',
-    titre: 'Anglais : parler, écrire, viser 850',
+    titre: 'Anglais : parler, écrire, réussir le TOEIC',
     semestre: S3,
     url: 'cours/toeic-anglais/',
     description: 'Routine quotidienne de 15 min : parler, mot juste, vocabulaire, écrire, Parts 2, 5, 6 et 7. Série de jours et score estimé. Sur téléphone, sans feuille.',
