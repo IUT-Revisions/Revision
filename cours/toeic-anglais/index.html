@@ -25,9 +25,9 @@
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="../../assets/css/style.css?v=20261123e">
-<link rel="stylesheet" href="../../assets/css/fiche.css?v=20261123e">
-<link rel="stylesheet" href="../../assets/css/sobre.css?v=20261123e">
+<link rel="stylesheet" href="../../assets/css/style.css?v=20261205m">
+<link rel="stylesheet" href="../../assets/css/fiche.css?v=20261205m">
+<link rel="stylesheet" href="../../assets/css/sobre.css?v=20261205m">
 <style>
   #oral-defi .od-head { justify-content: space-between; }
   #oral-defi .od-q { font-size: 1.15rem; font-weight: 600; line-height: 1.45; margin: .6em 0 .3em; }
@@ -69,6 +69,7 @@
   #routine .btn.block { margin-top: 10px; }
   @media (max-width: 520px) { #routine .rt-kpis { grid-template-columns: 1fr 1fr; } }
 </style>
+<link rel="expect" href="#gl-fin" blocking="render">
 </head>
 <body>
 <main class="book">
@@ -117,7 +118,7 @@
   <li>Gagne du temps sans silence : « Let me think. », « That's a good question. », « What I mean is… ».</li>
   <li>Structure : <b>avis → raison → exemple → conclusion</b>. Elle sert au TOEIC Speaking comme en entretien.</li>
 </ul>
-<div class="box"><h4>Pièges du francophone</h4><b>I agree</b> (pas I am agree) · <b>depend on</b> · <b>since</b> 2023 / <b>for</b> three years · « according to me » n'existe pas : <b>in my opinion</b>.</div>
+<div class="box"><h3 class="box-t">Pièges du francophone</h3><b>I agree</b> (pas I am agree) · <b>depend on</b> · <b>since</b> 2023 / <b>for</b> three years · « according to me » n'existe pas : <b>in my opinion</b>.</div>
 
 <h2 id="colloc">3. Collocations et phrasal verbs</h2>
 <ul>
@@ -137,7 +138,7 @@
 </table></div>
 
 <h2 id="ecrit">5. Écrire un e-mail ou un avis</h2>
-<div class="box"><h4>E-mail, dans l'ordre</h4>Dear Ms Smith, → I am writing regarding… → ta demande précise (Could you please…?) → I look forward to hearing from you. → Best regards,</div>
+<div class="box"><h3 class="box-t">E-mail, dans l'ordre</h3>Dear Ms Smith, → I am writing regarding… → ta demande précise (Could you please…?) → I look forward to hearing from you. → Best regards,</div>
 <ul>
   <li>Avis : In my opinion,… → Firstly,… For instance,… → Moreover,… → All things considered,…</li>
   <li>Pas d'espace avant <b>: ; ? !</b> · majuscules aux jours, mois et nationalités.</li>
@@ -153,13 +154,14 @@
   <div id="parcours"></div>
 </section>
 </main>
-<a class="btn fab no-print" href="#parcours-section" data-parcours="">Parcours</a>
+<nav aria-label="Accès rapide"><a class="btn fab no-print" href="#parcours-section" data-parcours="">Parcours</a></nav>
 <script src="data.js?v=20261205a"></script>
 <script src="oral.js?v=20261205b"></script>
 <script src="routine.js?v=20261205d"></script>
-<script src="../../assets/js/parcours.js?v=20261123e"></script>
-<script src="../../assets/js/config.js?v=20261123e"></script>
-<script src="../../assets/js/auth.js?v=20261123e"></script>
-<script src="../../assets/js/etat.js?v=20261123e"></script>
+<script src="../../assets/js/parcours.js?v=20261205m"></script>
+<script src="../../assets/js/config.js?v=20261205m"></script>
+<script src="../../assets/js/auth.js?v=20261205m"></script>
+<script src="../../assets/js/etat.js?v=20261205m"></script>
+<div id="gl-fin" hidden></div>
 </body>
 </html>

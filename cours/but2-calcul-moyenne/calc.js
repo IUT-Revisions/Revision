@@ -92,7 +92,7 @@
             ? h('div', { class: 'kpi' }, h('b', {}, fr(s / w)), h('span', {}, 'moyenne du semestre (pondérée ECTS)'))
             : h('div', { class: 'kpi' }, h('b', {}, pw ? fr(ps / pw) : '—'), h('span', {}, 'moyenne provisoire, sur les notes saisies')),
           h('div', { class: 'kpi' }, h('b', {}, `${valid} / 30`), h('span', {}, 'ECTS d\'UE complètes à 10 ou plus'))),
-        rcue.some((x) => x != null) ? h('div', { class: 'box keep' }, h('h4', {}, 'Regroupements de compétences (RCUE) de l\'année'),
+        rcue.some((x) => x != null) ? h('div', { class: 'box keep' }, h('h3', { class: 'box-t' }, 'Regroupements de compétences (RCUE) de l\'année'),
           h('p', {}, rcue.map((x, i) => (x == null ? null : h('span', { class: 'rc ' + (x >= 10 ? 'ok' : 'bad') }, `${comp[i]} ${fr(x)}`)))),
           h('p', { class: 'muted small' }, 'RCUE = moyenne de l\'UE du S3 et de l\'UE du S4 de la même compétence. Une UE sous 10 peut être compensée si son RCUE atteint 10.')) : null,
       ].filter(Boolean));
@@ -106,7 +106,7 @@
       h('p', { class: 'muted small' }, `BUT2 · parcours ${st.parcours} · ${st.regime === 'FA' ? 'alternance' : 'formation initiale'} · ${sem}. Tes notes sont gardées séparément pour chaque combinaison.`),
       inputs,
       h('div', { class: 'box keep goal' },
-        h('h4', {}, 'Ce que tu vises dans chaque UE'),
+        h('h3', { class: 'box-t' }, 'Ce que tu vises dans chaque UE'),
         h('p', {}, 'Moyenne visée dans chaque UE : ', butIn, ' / 20'),
         h('ul', { class: 'small' },
           h('li', {}, h('b', {}, '10'), ' = valider l\'UE (le minimum pour obtenir ses ECTS sans compensation).'),

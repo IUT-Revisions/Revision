@@ -25,9 +25,9 @@
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="../../assets/css/style.css?v=20261123d">
-<link rel="stylesheet" href="../../assets/css/fiche.css?v=20261123d">
-<link rel="stylesheet" href="../../assets/css/sobre.css?v=20261123d">
+<link rel="stylesheet" href="../../assets/css/style.css?v=20261205m">
+<link rel="stylesheet" href="../../assets/css/fiche.css?v=20261205m">
+<link rel="stylesheet" href="../../assets/css/sobre.css?v=20261205m">
 <style>
   .math { font-family: var(--mono); font-size: .92em; background: var(--soft); padding: 1px 5px; border-radius: var(--r-tag); }
   .calc { font-family: var(--mono); font-size: .88rem; line-height: 1.5; background: var(--soft); border: 1px solid var(--line); border-radius: var(--r-ctl); padding: 10px 12px; overflow-x: auto; margin: .6em 0; white-space: pre; }
@@ -45,6 +45,7 @@
   @media (max-width: 560px) { .exo { padding: 12px 14px; } }
   @media print { .exo-sol { display: block; } }
 </style>
+<link rel="expect" href="#gl-fin" blocking="render">
 </head>
 <body>
 <main class="book">
@@ -192,7 +193,7 @@ avec Nᵢ = N / nᵢ   et   yᵢ = Nᵢ⁻¹ mod nᵢ</div>
   <li><b>Corps fini <span class="math">𝔽<sub>p<sup>f</sup></sub></span></b> : <span class="math">ℤ/pℤ[X]/(P)</span> est un corps fini à <span class="math">q = p<sup>f</sup></span> éléments <b>ssi <span class="math">P</span> est irréductible de degré <span class="math">f</span></b>. Les éléments sont les polynômes de degré <span class="math">≤ f − 1</span>, et on réduit tout produit modulo <span class="math">P</span>.</li>
 </ul>
 
-<div class="box keep"><h4>Exemples clés du cours : 𝔽<sub>4</sub> et 𝔽<sub>256</sub> (AES)</h4>
+<div class="box keep"><h3 class="box-t">Exemples clés du cours : 𝔽<sub>4</sub> et 𝔽<sub>256</sub> (AES)</h3>
 Dans <span class="math">𝔽<sub>4</sub> = ℤ/2ℤ[X]/(X² + X + 1) = {0, 1, X, X + 1}</span> : l'addition est un XOR (<span class="math">1 + 1 = 0</span>, donc <span class="math">−1 = 1</span>), et pour la multiplication on remplace <span class="math">X²</span> par <span class="math">X + 1</span>. On obtient <span class="math">X · (X + 1) = X² + X ≡ (X + 1) + X = 1</span> : l'inverse de <span class="math">X + 1</span> est <span class="math">X</span>.<br>
 Dans <b>AES</b>, chaque octet est un élément de <span class="math">𝔽<sub>256</sub> = 𝔽<sub>2</sub>[X]/(X<sup>8</sup> + X<sup>4</sup> + X<sup>3</sup> + X + 1)</span>.</div>
 
@@ -217,11 +218,11 @@ Dans <b>AES</b>, chaque octet est un élément de <span class="math">𝔽<sub>25
   <tr><td>Vigenère (polyalphabétique)</td><td data-label="Principe / Formule">Blocs de longueur <span class="math">m</span> : <span class="math">y<sub>i</sub> = (x<sub>i</sub> + k<sub>i mod m</sub>) mod 26</span>.</td><td data-label="Espace de clés"><span class="math">26<sup>m</sup></span></td><td data-label="Cryptanalyse principale"><b>Babbage / Kasiski</b> : distances entre trigrammes répétés → PGCD = <span class="math">m</span> → <span class="math">m</span> codes de César indépendants.</td></tr>
 </table></div>
 
-<div class="box"><h4>Table des inverses modulo 26 (indispensable pour le code affine)</h4>
+<div class="box"><h3 class="box-t">Table des inverses modulo 26 (indispensable pour le code affine)</h3>
 Les 12 valeurs autorisées pour <span class="math">a</span> (premières avec 26) et leur inverse <span class="math">a<sup>−1</sup> mod 26</span> :<br>
 <span class="math">1↔1</span> · <span class="math">3↔9</span> · <span class="math">5↔21</span> · <span class="math">7↔15</span> · <span class="math">11↔19</span> · <span class="math">17↔23</span> · <span class="math">25↔25</span>.</div>
 
-<div class="box warn"><h4>Piège classique de la permutation au déchiffrement</h4>
+<div class="box warn"><h3 class="box-t">Piège classique de la permutation au déchiffrement</h3>
 Pour déchiffrer un texte de longueur <span class="math">N</span> codé avec une grille de <b><span class="math">ℓ</span> lignes et <span class="math">k</span> colonnes</b> : on découpe le texte chiffré en <b>blocs de taille <span class="math">ℓ</span></b> (hauteur d'une colonne), on place chaque bloc <b>en colonne</b> dans l'ordre alphabétique des lettres de la clé, puis on lit <b>ligne par ligne</b>. Si le message contient plusieurs grilles (ex. TD2 Ex. 2b), on traite grille par grille (blocs de <span class="math">ℓ × k</span> caractères).</div>
 
 <!-- ================================================================== 5 -->
@@ -262,7 +263,7 @@ Pour déchiffrer un texte de longueur <span class="math">N</span> codé avec une
     <td data-label="Erreur / Sécurité">Erreur sur <span class="math">c<sub>i</sub></span> n'affecte que <b><span class="math">m<sub>i</sub></span></b>. Critique si même compteur/IV réutilisé avec la même clé.</td></tr>
 </table></div>
 
-<div class="box warn"><h4>Les 3 pièges d'examen sur les modes opératoires (TD3)</h4>
+<div class="box warn"><h3 class="box-t">Les 3 pièges d'examen sur les modes opératoires (TD3)</h3>
 <ol>
   <li><b>Rôle de l'IV</b> : il sert à randomiser le chiffrement (deux messages identiques donnent deux chiffrés différents). Il <b>n'a pas besoin d'être secret</b> (transmis en clair), mais il doit être <b>unique</b> (et imprévisible pour CBC).</li>
   <li><b>Réutilisation d'IV en CTR ou OFB (attaque à texte clair connu)</b> : si deux messages <span class="math">M</span> et <span class="math">M'</span> sont chiffrés avec la même clé et le même IV, le masque <span class="math">z<sub>i</sub></span> est identique. Connaissant <span class="math">(M, C)</span>, on retrouve le masque <span class="math">z<sub>i</sub> = m<sub>i</sub> ⊕ c<sub>i</sub></span>, puis tout autre message <span class="math">m'<sub>i</sub> = c'<sub>i</sub> ⊕ z<sub>i</sub> = c'<sub>i</sub> ⊕ c<sub>i</sub> ⊕ m<sub>i</sub></span>. En cas d'<b>insertion d'un bloc nul</b> à l'indice <span class="math">i</span> (TD3 Ex. 6), on lit directement <span class="math">c'<sub>i</sub> = 0 ⊕ z<sub>i</sub> = z<sub>i</sub></span>, d'où <span class="math">m<sub>i</sub> = c<sub>i</sub> ⊕ c'<sub>i</sub></span>, puis on déroule toute la suite par décalage : <span class="math">z<sub>i+1</sub> = c'<sub>i+1</sub> ⊕ m<sub>i</sub></span>, etc.</li>
@@ -759,11 +760,12 @@ Glouton sur (31, 15, 7, 3, 2) pour 24 :
   <div id="parcours"></div>
 </section>
 </main>
-<a class="btn fab no-print" href="#parcours-section" data-parcours="">Parcours</a>
+<nav aria-label="Accès rapide"><a class="btn fab no-print" href="#parcours-section" data-parcours="">Parcours</a></nav>
 <script src="data.js?v=20261124a"></script>
-<script src="../../assets/js/parcours.js?v=20261123d"></script>
-<script src="../../assets/js/config.js?v=20261123d"></script>
-<script src="../../assets/js/auth.js?v=20261123d"></script>
-<script src="../../assets/js/etat.js?v=20261123d"></script>
+<script src="../../assets/js/parcours.js?v=20261205m"></script>
+<script src="../../assets/js/config.js?v=20261205m"></script>
+<script src="../../assets/js/auth.js?v=20261205m"></script>
+<script src="../../assets/js/etat.js?v=20261205m"></script>
+<div id="gl-fin" hidden></div>
 </body>
 </html>

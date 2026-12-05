@@ -93,7 +93,7 @@
 
     box.replaceChildren(...[
       h('div', { class: 'box keep goal' },
-        h('h4', {}, 'Mon objectif pour le semestre'),
+        h('h3', { class: 'box-t' }, 'Mon objectif pour le semestre'),
         h('p', {}, `Moyenne du ${S.sem} visée : `, goalIn, ' / 20 ', h('span', { class: 'muted small' }, `(BUT2 · parcours ${S.parcours} · ${S.regime === 'FA' ? 'alternance' : 'formation initiale'} · ${S.sem}, réglé dans le calculateur)`)),
         h('p', { class: 'small' }, 'La moyenne du semestre = moyenne des UE pondérée par les ECTS. Chaque ressource y pèse le « poids » indiqué ci-dessous (calculé depuis les coefficients officiels). Tes notes réelles sont reprises du calculateur ; tout le reste reçoit une ', h('b', {}, 'cible'), '. Modifie une cible : elle est fixée, et les cibles « auto » se rééquilibrent pour que l\'objectif reste atteint. Les points forts reçoivent une cible plus haute, les points faibles une cible plus basse.')),
       msg ? h('p', { class: msg[0] }, msg[1]) : null,

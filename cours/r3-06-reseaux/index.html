@@ -25,9 +25,10 @@
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="../../assets/css/style.css?v=20261123d">
-<link rel="stylesheet" href="../../assets/css/fiche.css?v=20261123d">
-<link rel="stylesheet" href="../../assets/css/sobre.css?v=20261123d">
+<link rel="stylesheet" href="../../assets/css/style.css?v=20261205m">
+<link rel="stylesheet" href="../../assets/css/fiche.css?v=20261205m">
+<link rel="stylesheet" href="../../assets/css/sobre.css?v=20261205m">
+<link rel="expect" href="#gl-fin" blocking="render">
 </head>
 <body>
 <main class="book">
@@ -64,7 +65,7 @@
   <li>Un routeur ne relaie pas les broadcasts : serveur dans un autre réseau = <b>agent relais</b> (<code>ip helper-address &lt;IP serveur&gt;</code> sur l'interface côté clients).</li>
   <li>Sans réponse DHCP, Windows se donne une adresse <b>APIPA 169.254.x.x</b>.</li>
 </ul>
-<div class="box"><h4>Cisco, dans l'ordre</h4><code>ip dhcp excluded-address 192.168.1.1 192.168.1.10</code><br><code>ip dhcp pool LAN</code> → <code>network 192.168.1.0 255.255.255.0</code> → <code>default-router 192.168.1.1</code> → <code>dns-server 8.8.8.8</code></div>
+<div class="box"><h3 class="box-t">Cisco, dans l'ordre</h3><code>ip dhcp excluded-address 192.168.1.1 192.168.1.10</code><br><code>ip dhcp pool LAN</code> → <code>network 192.168.1.0 255.255.255.0</code> → <code>default-router 192.168.1.1</code> → <code>dns-server 8.8.8.8</code></div>
 
 <h2 id="nat">2. NAT et PAT</h2>
 <ul>
@@ -72,7 +73,7 @@
   <li><b>NAT statique</b> : 1 privée ↔ 1 publique (publier un serveur, redirection de port). <b>NAT dynamique</b> : pool d'adresses publiques. <b>PAT / overload</b> : tout le monde derrière une seule adresse, les <b>ports</b> départagent.</li>
   <li>Vocabulaire Cisco : <b>inside local</b> = adresse privée de l'hôte ; <b>inside global</b> = son adresse publique traduite ; outside = côté Internet.</li>
 </ul>
-<div class="box"><h4>Cisco, PAT</h4><code>interface g0/0</code> → <code>ip nat inside</code> · <code>interface g0/1</code> → <code>ip nat outside</code><br><code>access-list 1 permit 192.168.1.0 0.0.0.255</code><br><code>ip nat inside source list 1 interface g0/1 overload</code></div>
+<div class="box"><h3 class="box-t">Cisco, PAT</h3><code>interface g0/0</code> → <code>ip nat inside</code> · <code>interface g0/1</code> → <code>ip nat outside</code><br><code>access-list 1 permit 192.168.1.0 0.0.0.255</code><br><code>ip nat inside source list 1 interface g0/1 overload</code></div>
 
 <h2 id="ipv6">3. Adressage IPv6</h2>
 <ul>
@@ -97,7 +98,7 @@
   <tr><td>NS · Neighbor Solicitation</td><td data-label="Rôle">trouver la MAC d'un voisin, ou vérifier qu'une adresse est libre (DAD)</td></tr>
   <tr><td>NA · Neighbor Advertisement</td><td data-label="Rôle">« c'est moi qui porte cette adresse »</td></tr>
 </table></div>
-<div class="box keep"><h4>Le piège n° 1</h4><b>SLAAC = le routeur seul</b> (préfixe dans le RA). <b>SLAAC + DHCPv6 sans état</b> (O = 1) : le serveur donne seulement les <b>DNS</b>. <b>DHCPv6 avec état</b> (M = 1) : le serveur donne l'adresse. La <b>passerelle vient toujours du RA</b>, jamais de DHCPv6.</div>
+<div class="box keep"><h3 class="box-t">Le piège n° 1</h3><b>SLAAC = le routeur seul</b> (préfixe dans le RA). <b>SLAAC + DHCPv6 sans état</b> (O = 1) : le serveur donne seulement les <b>DNS</b>. <b>DHCPv6 avec état</b> (M = 1) : le serveur donne l'adresse. La <b>passerelle vient toujours du RA</b>, jamais de DHCPv6.</div>
 
 <section class="box launch no-print">
   <h2 style="border:0;margin-top:0">Parcours guidé</h2>
@@ -110,11 +111,12 @@
   <div id="parcours"></div>
 </section>
 </main>
-<a class="btn fab no-print" href="#parcours-section" data-parcours="">Parcours</a>
-<script src="data.js?v=20261123d"></script>
-<script src="../../assets/js/parcours.js?v=20261123d"></script>
-<script src="../../assets/js/config.js?v=20261123d"></script>
-<script src="../../assets/js/auth.js?v=20261123d"></script>
-<script src="../../assets/js/etat.js?v=20261123d"></script>
+<nav aria-label="Accès rapide"><a class="btn fab no-print" href="#parcours-section" data-parcours="">Parcours</a></nav>
+<script src="data.js?v=20261205m"></script>
+<script src="../../assets/js/parcours.js?v=20261205m"></script>
+<script src="../../assets/js/config.js?v=20261205m"></script>
+<script src="../../assets/js/auth.js?v=20261205m"></script>
+<script src="../../assets/js/etat.js?v=20261205m"></script>
+<div id="gl-fin" hidden></div>
 </body>
 </html>

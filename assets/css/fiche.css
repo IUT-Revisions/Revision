@@ -24,11 +24,11 @@
   .fab { position: fixed; right: 16px; bottom: 16px; z-index: 5; border-radius: 999px; box-shadow: var(--shadow); text-decoration: none; }
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 1em 0; }
   .kpi { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); padding: .8em 1em; }
-  .kpi b { display: block; font-size: 1.7rem; color: var(--accent); line-height: 1.1; }
+  .kpi b { display: block; font-size: 1.7rem; color: var(--link); line-height: 1.1; }
   .kpi span { color: var(--muted); font-size: .9rem; }
   .lv { display: inline-block; font-size: .75rem; font-weight: 800; border-radius: 999px; padding: 1px 9px; color: #fff; text-transform: uppercase; }
   .lv-core { background: var(--bad); } .lv-fort { background: var(--sun); color: #3a2a1a; } .lv-solide { background: var(--good); }
-  td.tgt { font-weight: 900; color: var(--accent); font-size: 1.1rem; }
+  td.tgt { font-weight: 900; color: var(--link); font-size: 1.1rem; }
   .note-in { width: 5.5em; padding: 6px 8px; border-radius: 10px; border: 2px solid var(--line); background: var(--soft); color: var(--ink); font: inherit; font-weight: 700; }
   .note-in:focus { outline: none; border-color: var(--accent); }
   .note-in.bad-in { border-color: var(--bad); }
@@ -36,7 +36,7 @@
   td.ok { color: var(--good); font-weight: 800; } td.bad, p.bad { color: var(--bad); font-weight: 700; }
   @media (max-width: 640px) {
     .book table.stack, .book table.stack tbody, .book table.stack tr, .book table.stack td { display: block; width: auto; }
-    .book table.stack tr:first-child { display: none; }
+    .book table.stack tr:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* en-têtes masqués visuellement, lus par les lecteurs d'écran */
     .book table.stack tr { border-bottom: 1px solid var(--line); padding: .55em 0; }
     .book table.stack td { border: 0; padding: .12em 0; }
     .book table.stack td[data-label]::before { content: attr(data-label) " : "; font-weight: 700; color: var(--muted); font-size: .85em; }
@@ -74,3 +74,5 @@
   .top-line { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .linkish { background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
   @media print { .no-print, #parcours-section, .fab, .launch, .chap-cta, .hero-cta { display: none !important; } body { background: #fff; } }
+  /* titre de boîte (ancien h4 sous un h2 : ordre des titres valide, même rendu) */
+  html body .box > h3.box-t { margin: 0 0 .3em; padding: 0; border: 0; font-size: .9rem; font-weight: 600; color: var(--ink-2); }

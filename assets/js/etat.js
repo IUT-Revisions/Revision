@@ -24,9 +24,9 @@
 
   // ------------------------------------------------------------------ barre + menu
   const on = !!(A && A.enabled);
-  const btn = h('button', { class: 'gl-me', type: 'button', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'gl-menu' });
-  const menu = h('div', { class: 'gl-menu', id: 'gl-menu', role: 'menu', hidden: true });
-  const bar = h('div', { class: 'gl-topbar no-print' }, h('div', { class: 'gl-wrap' }, h('div', { class: 'gl-acc' }, btn, menu)));
+  const btn = h('button', { class: 'gl-me', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'gl-menu' });
+  const menu = h('div', { class: 'gl-menu', id: 'gl-menu', hidden: true });
+  const bar = h('nav', { class: 'gl-topbar no-print', 'aria-label': 'Compte et réglages' }, h('div', { class: 'gl-wrap' }, h('div', { class: 'gl-acc' }, btn, menu)));
   document.body.prepend(bar);
 
   const initials = (mail) => { const p = String(mail || '').split('@')[0].split(/[._-]+/).filter(Boolean); return ((p[0] || '?')[0] + ((p[1] || '')[0] || '')).toUpperCase(); };
@@ -48,7 +48,7 @@
   }
   function wipeRow() {
     const n = progressKeys().length;
-    return h('button', { class: 'gl-item', type: 'button', role: 'menuitem', disabled: !n, onclick: () => {
+    return h('button', { class: 'gl-item', type: 'button', disabled: !n, onclick: () => {
       if (!confirm('Effacer ta progression sur cet appareil (parcours, carnet d\'erreurs, notes du calculateur, plan) ? Ton compte n\'est pas touché.')) return;
       progressKeys().forEach((k) => { try { localStorage.removeItem(k); } catch { /* ignore */ } });
       location.reload();
@@ -59,6 +59,7 @@
   function render(s) {
     state = s;
     const u = s.user;
+    btn.setAttribute('aria-label', u ? 'Mon compte' : on ? 'Se connecter' : 'Réglages');
     btn.replaceChildren(
       h('span', { class: 'gl-av', 'aria-hidden': 'true' }, u ? initials(u.email) : '→'),
       h('span', { class: 'gl-txt' }, u ? 'Mon compte' : on ? 'Se connecter' : 'Réglages'));
@@ -66,17 +67,17 @@
     const items = [];
     if (u) {
       items.push(h('div', { class: 'gl-head' }, h('b', {}, u.email), h('span', { class: 'gl-badge' + (admin ? ' adm' : '') }, (admin ? 'Administrateur' : 'Étudiant AMU') + (s.profile && s.profile.groupe && A.groupLabel ? ' · ' + A.groupLabel(s.profile.groupe, s.profile.sous_groupe) : ''))));
-      items.push(h('a', { class: 'gl-item', role: 'menuitem', href: base + 'compte/' }, s.profile && s.profile.groupe ? 'Changer de groupe' : 'Choisir mon groupe'));
-      items.push(h('a', { class: 'gl-item', role: 'menuitem', href: base + 'compte/' }, 'Mon compte'));
-      items.push(h('a', { class: 'gl-item', role: 'menuitem', href: base + 'compte/#mdp' }, 'Changer mon mot de passe'));
-      if (admin) items.push(h('a', { class: 'gl-item', role: 'menuitem', href: base + 'admin/' }, 'Administration'));
-      items.push(h('a', { class: 'gl-item', role: 'menuitem', href: base + 'cours/but2-calcul-moyenne/#mon-plan' }, 'Mon plan et mes moyennes'));
+      items.push(h('a', { class: 'gl-item', href: base + 'compte/' }, s.profile && s.profile.groupe ? 'Changer de groupe' : 'Choisir mon groupe'));
+      items.push(h('a', { class: 'gl-item', href: base + 'compte/' }, 'Mon compte'));
+      items.push(h('a', { class: 'gl-item', href: base + 'compte/#mdp' }, 'Changer mon mot de passe'));
+      if (admin) items.push(h('a', { class: 'gl-item', href: base + 'admin/' }, 'Administration'));
+      items.push(h('a', { class: 'gl-item', href: base + 'cours/but2-calcul-moyenne/#mon-plan' }, 'Mon plan et mes moyennes'));
     } else if (on) {
-      items.push(h('a', { class: 'gl-item', role: 'menuitem', href: base + 'compte/' }, 'Se connecter'));
-      items.push(h('a', { class: 'gl-item', role: 'menuitem', href: base + 'compte/#inscription' }, 'Créer un compte (étudiants AMU)'));
+      items.push(h('a', { class: 'gl-item', href: base + 'compte/' }, 'Se connecter'));
+      items.push(h('a', { class: 'gl-item', href: base + 'compte/#inscription' }, 'Créer un compte (étudiants AMU)'));
     }
     items.push(h('hr'), themeRow(), wipeRow());
-    if (u) items.push(h('hr'), h('button', { class: 'gl-item danger', type: 'button', role: 'menuitem', onclick: async () => { await A.signOut(); location.reload(); } }, 'Se déconnecter'));
+    if (u) items.push(h('hr'), h('button', { class: 'gl-item danger', type: 'button', onclick: async () => { await A.signOut(); location.reload(); } }, 'Se déconnecter'));
     items.push(h('a', { class: 'gl-item gl-small', href: base + 'confidentialite/' }, 'Confidentialité'));
     menu.replaceChildren(...items);
   }
@@ -188,8 +189,10 @@
   }
 
   // invitation à se connecter / à choisir son groupe pour voir ses dates d'évaluation
+  let hinted = false;
   function examHint(kind) {
-    if (!kind) return;
+    if (!kind || hinted) return;
+    hinted = true;
     const txt = kind === 'anon'
       ? ['Connecte-toi pour voir les dates de tes examens et soutenances', 'Se connecter', base + 'compte/']
       : ['Choisis ton groupe pour voir les dates de tes examens et soutenances', 'Choisir mon groupe', base + 'compte/'];
@@ -198,6 +201,9 @@
     if (home) home.before(el);
     else if (slug) { const anchor = document.querySelector('main .sub'); if (anchor && !document.querySelector('.gl-flag-page')) anchor.after(el); }
   }
+
+  // visiteur non connecté : l'invitation ne dépend pas du réseau, on l'affiche tout de suite (pas de décalage de mise en page)
+  if (!A.session) examHint('anon');
 
   // ------------------------------------------------------------------ profil + cours fermés
   (async () => {

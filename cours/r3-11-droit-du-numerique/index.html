@@ -26,7 +26,7 @@
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="../../assets/css/style.css?v=20261123d">
+<link rel="stylesheet" href="../../assets/css/style.css?v=20261205m">
 <style>
   .book { max-width: 820px; margin: 0 auto; padding: 32px 16px 80px; line-height: 1.6; }
   .book h1 { font-size: 2.3rem; text-align: center; margin: .2em 0 0; }
@@ -36,7 +36,7 @@
   .book table { width: 100%; border-collapse: collapse; margin: .8em 0; font-size: .95rem; }
   .book td, .book th { border-bottom: 1px solid var(--line); padding: .45em .4em; text-align: left; vertical-align: top; }
   .book th { color: var(--muted); font-weight: 700; }
-  .art { font-weight: 800; color: var(--accent); }
+  .art { font-weight: 800; color: var(--link); }
   td.art { white-space: nowrap; }
   .book td { overflow-wrap: anywhere; }
   .box { background: var(--card); border-radius: 14px; padding: 1em 1.3em; box-shadow: var(--shadow); margin: 1em 0; }
@@ -71,7 +71,8 @@
   .tr-card h4 { margin: 14px 0 6px; }
   details summary { cursor: pointer; color: var(--muted); margin-top: 10px; }
 </style>
-<link rel="stylesheet" href="../../assets/css/sobre.css?v=20261123d">
+<link rel="stylesheet" href="../../assets/css/sobre.css?v=20261205m">
+<link rel="expect" href="#gl-fin" blocking="render">
 </head>
 <body data-course="r3-11">
 <main class="book">
@@ -305,15 +306,16 @@
 </div>
 <p class="muted" style="text-align:center;margin-top:2em">Fiche établie à partir du cours R3.11 et des textes en vigueur. En cas de doute, la version de l'enseignant fait foi pour l'examen.</p>
 </main>
-<a class="btn fab no-print" href="#entrainement">S'entraîner</a>
-<script src="donnees.js?v=20261123d"></script>
-<script src="../../assets/js/casegen.js?v=20261123d"></script>
-<script src="cas.js?v=20261123d"></script>
-<script src="../../assets/js/course.js?v=20261123d"></script>
-<script src="../../assets/js/trainer.js?v=20261123d"></script>
-<script src="../../assets/js/redac.js?v=20261123d"></script>
-<script src="../../assets/js/config.js?v=20261123d"></script>
-<script src="../../assets/js/auth.js?v=20261123d"></script>
-<script src="../../assets/js/etat.js?v=20261123d"></script>
+<nav aria-label="Accès rapide"><a class="btn fab no-print" href="#entrainement">S'entraîner</a></nav>
+<script src="donnees.js?v=20261205m"></script>
+<script src="../../assets/js/casegen.js?v=20261205m"></script>
+<script src="cas.js?v=20261205m"></script>
+<script src="../../assets/js/course.js?v=20261205m"></script>
+<script src="../../assets/js/trainer.js?v=20261205m"></script>
+<script src="../../assets/js/redac.js?v=20261205m"></script>
+<script src="../../assets/js/config.js?v=20261205m"></script>
+<script src="../../assets/js/auth.js?v=20261205m"></script>
+<script src="../../assets/js/etat.js?v=20261205m"></script>
+<div id="gl-fin" hidden></div>
 </body>
 </html>

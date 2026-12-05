@@ -5,8 +5,8 @@
 
 /* ------------------------------------------------------------ couleur : rampe « papier » + encre bleue */
 :root {
-  --bg: #f7f4ee; --card: #fdfbf7; --soft: #efe9df; --ink: #1f1b16; --ink-2: #5e554a; --muted: #7b7266;
-  --line: #e6dfd3; --accent: #2f5fb3; --link: #2a55a3; --good: #16a34a; --bad: #dc2626; --sun: #c9922e;
+  --bg: #f7f4ee; --card: #fdfbf7; --soft: #efe9df; --ink: #1f1b16; --ink-2: #5e554a; --muted: #675f54;
+  --line: #e6dfd3; --accent: #2f5fb3; --link: #2a55a3; --good: #166534; --bad: #b91c1c; --sun: #c9922e;
   --shadow: none; --float: 0 8px 24px rgba(0, 0, 0, .06);
   --r-tag: 4px; --r-ctl: 8px; --r-card: 12px;
   --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
@@ -15,13 +15,13 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #161513; --card: #1c1a18; --soft: #262421; --ink: #efe9de; --ink-2: #aaa398; --muted: #8a847a;
-    --line: #2d2a26; --link: #93b4ee; --good: #4cc38a; --bad: #e5484d; --sun: #d8a54a; --float: 0 8px 24px rgba(0, 0, 0, .4);
+    --bg: #161513; --card: #1c1a18; --soft: #262421; --ink: #efe9de; --ink-2: #aaa398; --muted: #958f84;
+    --line: #2d2a26; --link: #93b4ee; --good: #4cc38a; --bad: #f0686c; --sun: #d8a54a; --float: 0 8px 24px rgba(0, 0, 0, .4);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #161513; --card: #1c1a18; --soft: #262421; --ink: #efe9de; --ink-2: #aaa398; --muted: #8a847a;
-  --line: #2d2a26; --link: #93b4ee; --good: #4cc38a; --bad: #e5484d; --sun: #d8a54a; --float: 0 8px 24px rgba(0, 0, 0, .4);
+  --bg: #161513; --card: #1c1a18; --soft: #262421; --ink: #efe9de; --ink-2: #aaa398; --muted: #958f84;
+  --line: #2d2a26; --link: #93b4ee; --good: #4cc38a; --bad: #f0686c; --sun: #d8a54a; --float: 0 8px 24px rgba(0, 0, 0, .4);
 }
 body { -webkit-font-smoothing: antialiased; line-height: 1.55; font-size: 16px; }
 a { color: var(--link); text-underline-offset: 2px; }

@@ -13,7 +13,7 @@ Lis ce fichier en entier avant de modifier quoi que ce soit.
 5. **Style « unslop »** (voir plus bas) : pas d'emoji dans l'interface, pas de dégradé, pas d'ombres décoratives, pas de MAJUSCULES espacées, pas de point d'exclamation.
 6. **Responsive obligatoire** : vérifier à 375 px de large (aucun défilement horizontal).
 7. Avant chaque commit : `node scripts/check.js` (doit afficher `0 erreur(s)`) et `node --check` sur les JS modifiés.
-8. **Incrémenter la version anti-cache** (`?v=AAAAMMJJx`, actuellement `20261123d`) dans **toutes** les pages HTML dès qu'un fichier CSS/JS partagé change, sinon les visiteurs gardent l'ancienne version ~10 min.
+8. **Incrémenter la version anti-cache** (`?v=AAAAMMJJx`, actuellement `20261205m`) dans **toutes** les pages HTML dès qu'un fichier CSS/JS partagé change, sinon les visiteurs gardent l'ancienne version ~10 min.
 
 ## Arborescence
 
