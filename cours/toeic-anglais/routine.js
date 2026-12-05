@@ -117,7 +117,7 @@
         h('div', { class: 'rt-kpi' }, h('b', {}, String(due)), h('span', {}, `carte${due > 1 ? 's' : ''} à revoir`))),
       h('div', { class: 'rt-gauge', 'aria-label': `Score estimé ${e.total}, objectif ${S.target}` },
         h('div', { class: 'rt-fill', style: `width:${pct(e.total)}%` }),
-        h('span', { class: 'rt-mark', style: `left:${pct(785)}%` }, '785'),
+        S.target !== 785 ? h('span', { class: 'rt-mark', style: `left:${pct(785)}%` }, '785') : null,
         h('span', { class: 'rt-mark rt-target', style: `left:${pct(S.target)}%` }, String(S.target))),
       h('p', { class: 'muted rt-small' }, `Écoute ≈ ${e.l} · lecture ≈ ${e.r} · estimation indicative sur ${e.n} réponse${e.n > 1 ? 's' : ''} (a priori niveau B1)`),
       h('ol', { class: 'pc-steps rt-steps' }, STEPS.map((s, i) => {
