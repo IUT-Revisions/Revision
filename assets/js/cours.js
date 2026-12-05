@@ -82,4 +82,12 @@ window.COURS = [
     description: 'Contrats, contrats du numérique, RGPD, IA Act, contrat de travail.',
     outils: ['Fiche corrigée', 'Entraînement aléatoire', 'Cas pratiques notés', 'Jeu multijoueur'],
   },
+  {
+    code: 'TOEIC',
+    titre: 'Anglais : parler, écrire, viser 850',
+    semestre: S3,
+    url: 'cours/toeic-anglais/',
+    description: 'Défi oral chronométré, collocations, phrasal verbs, faux amis, Parts 2, 5, 6 et 7, e-mails professionnels. Sur téléphone, sans feuille.',
+    outils: ['Défi oral', 'Parcours guidé', '88 QCM corrigés', 'Examen blanc'],
+  },
 ];
