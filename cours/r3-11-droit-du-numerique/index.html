@@ -71,6 +71,44 @@
   .tr-card h4 { margin: 14px 0 6px; }
   details summary { cursor: pointer; color: var(--muted); margin-top: 10px; }
 </style>
+<style id="gl-parcours">
+  .hero-cta { text-align: center; margin: 1em 0 1.6em; }
+  /* parcours */
+  #parcours-section { scroll-margin-top: 8px; }
+  .pc-head h2 { border: 0; margin: .3em 0 .2em; }
+  .pc-phase { font-size: 1rem; font-weight: 600; }
+  .pc-steps { list-style: none; padding: 0; margin: 1em 0; display: grid; gap: 8px; }
+  .pc-step { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; cursor: pointer; font-weight: 700; color: var(--ink); font-size: 1rem; }
+  .pc-step:hover { border-color: var(--accent); }
+  .pc-steps li.done .pc-step { border-color: var(--good); }
+  .pc-steps li.done .pc-ic { background: var(--good); color: #fff; }
+  .pc-steps li.next .pc-step { border-color: var(--accent); background: var(--soft); }
+  .pc-ic { flex: none; width: 2em; height: 2em; display: grid; place-items: center; border-radius: 50%; background: var(--soft); }
+  .pc-t { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pc-m { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pc-recap ul { margin: .3em 0; padding-left: 1.2em; }
+  .pc-recap li { margin: .35em 0; }
+  .pc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 1em; }
+  .pc-card { min-height: 96px; border: 2px dashed var(--accent); background: var(--card); color: var(--ink); border-radius: 14px; padding: 12px; cursor: pointer; font-weight: 700; text-align: center; font-size: 1rem; }
+  .pc-card .back { display: none; color: var(--good); }
+  .pc-card.flip { border-style: solid; border-color: var(--good); }
+  .pc-card.flip .front { display: none; }
+  .pc-card.flip .back { display: inline; }
+  .pc-qn { font-size: .9rem; }
+  .pc-checks { display: grid; gap: 8px; margin: 12px 0; }
+  .pc-check { display: flex; align-items: flex-start; gap: 10px; margin: 0; font-weight: 600; background: var(--soft); border: 2px solid transparent; border-radius: 12px; padding: 12px; cursor: pointer; }
+  .pc-check input { width: 20px; height: 20px; flex: none; margin-top: 2px; accent-color: var(--accent); }
+  .pc-check .kbd { background: var(--card); flex: none; }
+  .pc-check.right { border-color: var(--good); }
+  .pc-check.wrong { border-color: var(--bad); }
+  .pc-err li { margin: .4em 0; }
+  .top-line { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .linkish { background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+  @media print { .no-print, #parcours-section, .fab, .launch, .chap-cta, .hero-cta { display: none !important; } body { background: #fff; } }
+  /* titre de boîte (ancien h4 sous un h2 : ordre des titres valide, même rendu) */
+  html body .box > h3.box-t { margin: 0 0 .3em; padding: 0; border: 0; font-size: .9rem; font-weight: 600; color: var(--ink-2); }
+
+</style>
 <link rel="stylesheet" href="../../assets/css/sobre.css?v=20261205m">
 <link rel="expect" href="#gl-fin" blocking="render">
 </head>
